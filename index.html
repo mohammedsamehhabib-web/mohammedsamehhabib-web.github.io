@@ -277,7 +277,7 @@
 
 <section id="cases"><div class="wrap">
   <div class="sec-head reveal"><span class="idx">01</span><h2>Case studies</h2></div>
-  <p class="sec-sub reveal">Three operations I built or turned around, each told as the problem, what I did, and what changed.</p>
+  <p class="sec-sub reveal">Three operations I built or turned around, plus a live tool I built to run one of them. Each is told as the problem, what I did, and what changed.</p>
 
   <article class="case reveal">
     <div>
@@ -335,6 +335,24 @@
         <div><b>3</b>Complaints team from scratch</div>
         <div><b>4</b>Social moderation protocols</div>
       </div>
+    </div>
+  </article>
+  <article class="case reveal">
+    <div>
+      <div class="tag">Self-built tool · Google Apps Script · Live demo</div>
+      <h3>A queue analytics dashboard that shows SLA before and after exclusions</h3>
+      <dl>
+        <div><dt>Challenge</dt><dd>Queue data for a BPO account sat across six spreadsheet tabs, and SLA results mixed in delays the team didn't control, like bulk uploads, technical issues and customers on another channel.</dd></div>
+        <div><dt>Approach</dt><dd>Built a Google Apps Script web app that reads the queue tabs and the exclusion lists, then reports volume, handling time and SLA by queue, agent, hour and period. Every metric is shown before and after listed exclusions, with drill-downs and a record explorer.</dd></div>
+        <div><dt>Result</dt><dd>One live view of six queues covering SLA, handling time, agent workload and exclusion impact. The demo runs on synthetic data, with client and agent names removed.</dd></div>
+      </dl>
+    </div>
+    <div class="viz">
+      <div class="cap">Views</div>
+      <div class="chips"><span class="chip">Overview</span><span class="chip">Trends</span><span class="chip">Queues</span><span class="chip">Agents</span><span class="chip">Exclusions</span><span class="chip">Records</span></div>
+      <div class="cap" style="margin-top:6px">Built with</div>
+      <div class="chips"><span class="chip">Apps Script</span><span class="chip">Google Sheets API</span><span class="chip">HTML · CSS · JS</span><span class="chip">SVG charts</span></div>
+      <a class="btn primary" style="align-self:flex-start" href="https://script.google.com/macros/s/AKfycbxUeVQf3oWOvxC5cfibFSzQDm_IAIupPQSnLTIryRQrLleNvkKqGKRpzHtU5t-XjCThXA/exec" target="_blank" rel="noopener">Open the live demo <span class="arr">→</span></a>
     </div>
   </article>
 </div></section>
