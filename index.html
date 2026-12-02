@@ -77,13 +77,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 /* ---------- nav ---------- */
 .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--ink) 82%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.01em;white-space:nowrap}
 .brand .rag{display:flex;gap:3px}
 .brand .rag i{width:7px;height:7px;border-radius:50%;background:var(--green)}
 .brand .rag i:nth-child(2){background:var(--amber)}.brand .rag i:nth-child(3){background:var(--red)}
-.nav ul{display:flex;gap:4px;list-style:none;margin-inline-start:auto}
-.nav ul a{display:block;padding:8px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s,background .2s}
+.nav ul{display:flex;gap:2px;list-style:none;margin-inline-start:auto}
+.nav ul a{display:block;padding:8px 9px;white-space:nowrap;border-radius:var(--r-sm);text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s,background .2s}
 .nav ul a:hover,.nav ul a.on{color:var(--text);background:var(--panel)}
 .lang{border:1px solid var(--line);background:transparent;border-radius:var(--r-sm);padding:6px 12px;cursor:pointer;font-size:15px;transition:border-color .2s}
 .lang:hover{border-color:var(--muted)}
@@ -100,7 +100,7 @@ html.swap *{transition:background-color .35s,border-color .35s,color .35s!import
 .nav .call{background:var(--amber);color:var(--on-accent);text-decoration:none;font-weight:600;font-size:15px;padding:8px 16px;border-radius:var(--r-sm);white-space:nowrap}
 .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:var(--r-sm);width:40px;height:40px;cursor:pointer}
 .menu-btn svg{margin:auto}
-@media (max-width:960px){
+@media (max-width:1180px){
   .nav .wrap{gap:10px}
   .nav ul{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--ink);border-bottom:1px solid var(--line);padding:12px 20px 20px;transform:translateY(-120%);transition:transform .3s;margin:0}
   .nav ul.open{transform:none}
