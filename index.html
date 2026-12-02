@@ -236,7 +236,7 @@ section{padding-top:clamp(80px,11vw,140px)}
 .seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
 .seg button[aria-pressed=true]{background:var(--amber);color:var(--on-accent);font-weight:600}
 .sla-rows{display:grid;gap:9px}
-.sla-row{display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:10px;font-size:13px}
+.sla-row{display:grid;grid-template-columns:118px 1fr 46px;align-items:center;gap:10px;font-size:13px}
 .sla-row .bar{height:12px;background:var(--panel-2);border-radius:99px;position:relative;overflow:hidden}
 .sla-row .bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--c);border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.2,1),background .4s}
 .sla-row .bar::after{content:"";position:absolute;inset-block:-2px;inset-inline-start:80%;width:1px;background:var(--text);opacity:.5}
@@ -365,7 +365,7 @@ section{padding-top:clamp(80px,11vw,140px)}
   .board .glow{display:none}
   .cta .btn{flex:1 1 auto;justify-content:center}
   .contact-grid{grid-template-columns:1fr}
-  .sla-row{grid-template-columns:72px 1fr 40px}
+  .sla-row{grid-template-columns:96px 1fr 40px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -528,24 +528,24 @@ section{padding-top:clamp(80px,11vw,140px)}
           <div class="rv">
             <span class="tag" data-i18n="tag.built">Built by me</span>
             <p class="meta"><span data-i18n="c3.m1">BPO account</span><span data-i18n="c3.m2">Google Apps Script</span></p>
-            <h3 data-i18n="c3.h">A dashboard that separates the SLA we missed from the SLA we couldn't control</h3>
+            <h3 data-i18n="c3.h">A dashboard that splits the SLA misses we owned from delays we didn't cause</h3>
             <dl>
-              <div><dt data-i18n="lbl.ch">Challenge</dt><dd data-i18n="c3.ch">Queue data for the account sat across six spreadsheet tabs. The reported SLA mixed in delays the team didn't cause, like bulk uploads, technical outages and customers already being served on another channel. That made it hard to show the client what the team actually controlled.</dd></div>
-              <div><dt data-i18n="lbl.ap">Approach</dt><dd data-i18n="c3.ap">Built a Google Apps Script web app that reads the queue tabs and the exclusion lists, then reports volume, handling time and SLA by queue, agent, hour and period. Every metric is shown before and after listed exclusions, with drill-downs and a record explorer.</dd></div>
-              <div><dt data-i18n="lbl.rs">Result</dt><dd data-i18n="c3.rs">One live view of six queues covering SLA, handling time, agent workload and exclusion impact. The public demo runs on synthetic data with client and agent names removed.</dd></div>
+              <div><dt data-i18n="lbl.ch">Challenge</dt><dd data-i18n="c3.ch">Queue records sat in separate review and escalation tabs, and the reported SLA counted every delay against the team: bulk uploads, technical outages, and customers already being served on another channel. Without a clean split, I couldn't show the client which misses were really ours.</dd></div>
+              <div><dt data-i18n="lbl.ap">Approach</dt><dd data-i18n="c3.ap">Built a Google Apps Script web app that reads the queue tabs and the exclusion lists without touching the source data. It reports volume, handling time and SLA by queue, agent, hour and period, with each queue measured against its own time limit. Every figure shows before and after exclusions, drills down to the raw records, and exports to CSV.</dd></div>
+              <div><dt data-i18n="lbl.rs">Result</dt><dd data-i18n="c3.rs">One live view of six queues covering SLA, handling time, agent workload and exclusion impact. The raw SLA always sits next to the adjusted one, and each exclusion carries its listed reason. In the public demo (synthetic data, no client or agent names), excluding 1,744 of 14,247 records moves SLA from 77.4% to 86.1%.</dd></div>
             </dl>
             <div class="cta"><a class="btn primary" href="https://script.google.com/macros/s/AKfycbxUeVQf3oWOvxC5cfibFSzQDm_IAIupPQSnLTIryRQrLleNvkKqGKRpzHtU5t-XjCThXA/exec" target="_blank" rel="noopener"><span data-i18n="c3.demo">Open the live demo</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
           </div>
           <div class="viz rv">
-            <div class="viz-cap"><span data-i18n="c3.v">SLA by queue, 80/20 target</span><em data-i18n="syn">Synthetic data</em></div>
+            <div class="viz-cap"><span data-i18n="c3.v">SLA by queue, records within each time limit</span><em data-i18n="syn">Synthetic data</em></div>
             <div class="seg" role="group" aria-label="SLA view">
               <button type="button" aria-pressed="true" data-mode="raw" data-i18n="c3.raw">As reported</button>
               <button type="button" aria-pressed="false" data-mode="adj" data-i18n="c3.adj">After exclusions</button>
             </div>
             <div class="sla-rows" id="slaRows"></div>
             <div class="sla-total">
-              <div><div class="lbl" data-i18n="c3.tot">All queues</div><div class="big" id="slaTotal">71%</div></div>
-              <div style="text-align:end"><div class="lbl" data-i18n="c3.ex">Contacts excluded</div><div class="big" id="slaEx" style="color:var(--muted)">0</div></div>
+              <div><div class="lbl" data-i18n="c3.tot">All queues</div><div class="big" id="slaTotal">77.4%</div></div>
+              <div style="text-align:end"><div class="lbl" data-i18n="c3.ex">Records excluded</div><div class="big" id="slaEx" style="color:var(--muted)">0</div></div>
             </div>
           </div>
         </article>
@@ -764,12 +764,12 @@ var AR={
 "c2.f1":"رصد الحسابات المعرّضة للخسارة من رضا العملاء وأنماط التواصل","c2.f2":"وحدة التدخل السريع تتولى الحساب بالكامل","c2.f3":"يُحال السبب الجذري إلى الفريق القادر على حله",
 "r.prod":"المنتج","r.bd":"تطوير الأعمال","r.tr":"التدريب","r.wfm":"القوى العاملة",
 "tag.built":"من تطويري","c3.m1":"حساب تعهيد","c3.m2":"Google Apps Script",
-"c3.h":"لوحة بيانات تفصل بين مستوى الخدمة الذي أخفقنا فيه وما كان خارج سيطرتنا",
-"c3.ch":"كانت بيانات قوائم الانتظار موزعة على ست أوراق عمل. وكان مستوى الخدمة المُبلَّغ عنه يتضمن تأخيرات لم يتسبب فيها الفريق، مثل الرفع الجماعي للبيانات والأعطال التقنية والعملاء الذين تتم خدمتهم بالفعل عبر قناة أخرى، فصعُب أن نوضح للعميل ما يقع فعلًا تحت سيطرة الفريق.",
-"c3.ap":"بنيت تطبيق ويب على Google Apps Script يقرأ أوراق قوائم الانتظار وقوائم الاستثناءات، ثم يعرض الحجم ومدة المعالجة ومستوى الخدمة حسب قائمة الانتظار والموظف والساعة والفترة. كل مؤشر يظهر قبل الاستثناءات وبعدها، مع إمكانية التعمق ومستكشف للسجلات.",
-"c3.rs":"عرض حي واحد لست قوائم انتظار يغطي مستوى الخدمة ومدة المعالجة وعبء العمل على الموظفين وأثر الاستثناءات. النسخة التجريبية العامة تعمل ببيانات افتراضية دون أسماء العميل أو الموظفين.",
-"c3.demo":"افتح النسخة التجريبية","c3.v":"مستوى الخدمة حسب قائمة الانتظار، هدف 80/20","syn":"بيانات تجريبية",
-"c3.raw":"كما سُجّل","c3.adj":"بعد الاستثناءات","c3.tot":"كل قوائم الانتظار","c3.ex":"حالات تواصل مستثناة",
+"c3.h":"لوحة بيانات تفصل إخفاقات مستوى الخدمة التي نتحملها عن التأخيرات التي لم نتسبب فيها",
+"c3.ch":"كانت سجلات قوائم الانتظار موزعة على أوراق منفصلة للمراجعة والتصعيد، وكان مستوى الخدمة المُبلَّغ عنه يحسب كل تأخير على الفريق، بما في ذلك الرفع الجماعي للبيانات والأعطال التقنية والعملاء الذين تتم خدمتهم بالفعل عبر قناة أخرى. ودون فصل واضح، لم أستطع أن أوضح للعميل أي الإخفاقات كانت مسؤوليتنا فعلًا.",
+"c3.ap":"بنيت تطبيق ويب على Google Apps Script يقرأ أوراق قوائم الانتظار وقوائم الاستثناءات دون تعديل البيانات الأصلية. يعرض الحجم ومدة المعالجة ومستوى الخدمة حسب قائمة الانتظار والموظف والساعة والفترة، وتُقاس كل قائمة مقابل الحد الزمني الخاص بها. كل رقم يظهر قبل الاستثناءات وبعدها، ويمكن التعمق فيه حتى السجلات الأصلية وتصديره بصيغة CSV.",
+"c3.rs":"عرض حي واحد لست قوائم انتظار يغطي مستوى الخدمة ومدة المعالجة وعبء العمل على الموظفين وأثر الاستثناءات. يظهر مستوى الخدمة الأصلي دائمًا بجوار المعدَّل، ولكل استثناء سببه المدرج. في النسخة التجريبية العامة (بيانات افتراضية دون أسماء العميل أو الموظفين)، يؤدي استثناء 1,744 من 14,247 سجلًا إلى رفع مستوى الخدمة من 77.4% إلى 86.1%.",
+"c3.demo":"افتح النسخة التجريبية","c3.v":"مستوى الخدمة حسب قائمة الانتظار، السجلات ضمن الحد الزمني","syn":"بيانات تجريبية",
+"c3.raw":"كما سُجّل","c3.adj":"بعد الاستثناءات","c3.tot":"كل قوائم الانتظار","c3.ex":"سجلات مستثناة",
 "tag.free":"مشروع عمل حر","c4.m1":"مقدم رعاية صحية","c4.m2":"السعودية","c4.m3":"Google Apps Script",
 "c4.h":"نظام CRM يضمن ألا تُنسى أي متابعة",
 "c4.ch":"لم يكن لدى فريق مقدم الخدمة أي نظام CRM. ومع غياب سجل مشترك لمحادثات العملاء، كان الموظفون يفوّتون المتابعات.",
@@ -908,22 +908,24 @@ once(ag,function(){
 document.getElementById('markets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
 
 /* ---------------- SLA toggle (synthetic) ---------------- */
+// same synthetic dataset as the live demo: [within limit, measured] before (raw) and after (adj) exclusions
 var Q=[
-  {n:'Sales',a:'المبيعات',raw:74,adj:86,ex:310},
-  {n:'Renewals',a:'التجديدات',raw:81,adj:88,ex:120},
-  {n:'Claims',a:'المطالبات',raw:62,adj:79,ex:540},
-  {n:'Billing',a:'الفوترة',raw:69,adj:83,ex:260},
-  {n:'Support',a:'الدعم',raw:77,adj:84,ex:190},
-  {n:'Callbacks',a:'معاودة الاتصال',raw:58,adj:81,ex:420}
+  {n:'Policy review',a:'مراجعة وثائق',raw:[7406,9942],adj:[7209,8622]},
+  {n:'Policy esc.',a:'تصعيد وثائق',raw:[166,361],adj:[136,158]},
+  {n:'Reg. review',a:'مراجعة تسجيل',raw:[1402,1548],adj:[1394,1504]},
+  {n:'Reg. esc.',a:'تصعيد تسجيل',raw:[90,119],adj:[87,102]},
+  {n:'Refunds',a:'الاسترداد',raw:[1829,2094],adj:[1814,1987]},
+  {n:'Health review',a:'مراجعة صحية',raw:[138,183],adj:[127,130]}
 ];
 var slaMode='raw',slaRows=document.getElementById('slaRows');
 slaRows.innerHTML=Q.map(function(){return '<div class="sla-row"><span class="qn"></span><div class="bar"><i></i></div><span class="pct"></span></div>';}).join('');
 function col(v){return v>=80?'var(--green)':v>=70?'var(--amber)':'var(--red)';}
 function renderSla(){
-  var rows=slaRows.children,tw=0,tv=0,ex=0;
-  Q.forEach(function(q,i){var v=q[slaMode],r=rows[i];r.querySelector('.qn').textContent=lang==='ar'?q.a:q.n;var b=r.querySelector('i');b.style.setProperty('--w',v+'%');b.style.setProperty('--c',col(v));r.querySelector('.pct').textContent=v+'%';tv+=v;tw++;if(slaMode==='adj')ex+=q.ex;});
-  var avg=Math.round(tv/tw),T=document.getElementById('slaTotal');T.textContent=avg+'%';T.style.color=col(avg);
-  document.getElementById('slaEx').textContent=new Intl.NumberFormat('en-US').format(ex);
+  var rows=slaRows.children,w=0,m=0,mRaw=0;
+  Q.forEach(function(q,i){var d=q[slaMode],v=Math.round(d[0]/d[1]*100),r=rows[i];r.querySelector('.qn').textContent=lang==='ar'?q.a:q.n;var b=r.querySelector('i');b.style.setProperty('--w',v+'%');b.style.setProperty('--c',col(v));r.querySelector('.pct').textContent=v+'%';w+=d[0];m+=d[1];mRaw+=q.raw[1];});
+  // volume-weighted total, not an average of queue percentages
+  var avg=w/m*100,T=document.getElementById('slaTotal');T.textContent=avg.toFixed(1)+'%';T.style.color=col(avg);
+  document.getElementById('slaEx').textContent=new Intl.NumberFormat('en-US').format(mRaw-m);
 }
 document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;slaMode=b.dataset.mode;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderSla();});
 renderSla();
