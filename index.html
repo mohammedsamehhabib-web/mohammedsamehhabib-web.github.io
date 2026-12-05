@@ -243,6 +243,7 @@ section{padding-top:clamp(80px,11vw,140px)}
 .sla-row .pct{font-family:var(--num);font-size:18px;font-weight:700;text-align:end;direction:ltr}
 .sla-total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .sla-total .lbl{font-size:13px;color:var(--muted)}
+.lb .bar::after{display:none}.lb .me{font-weight:700}.role-txt{font-size:14px;color:var(--muted);margin:0}
 
 /* CRM */
 .fu{display:grid;gap:8px}
@@ -466,6 +467,7 @@ section{padding-top:clamp(80px,11vw,140px)}
         <li><a href="#c-nagwa" style="--c:var(--green)"><i></i><span data-i18n="q1">Nagwa: 8 to 120+ agents</span></a></li>
         <li><a href="#c-tabby" style="--c:var(--green)"><i></i><span data-i18n="q2">Tabby: at-risk partner unit</span></a></li>
         <li><a href="#c-sla" style="--c:var(--amber)"><i></i><span data-i18n="q3">SLA exclusions dashboard</span></a></li>
+        <li><a href="#c-portal" style="--c:var(--amber)"><i></i><span data-i18n="q6">Agent portal for an insurance account</span></a></li>
         <li><a href="#c-crm" style="--c:var(--amber)"><i></i><span data-i18n="q4">CRM Beta for a KSA healthcare provider</span></a></li>
         <li><a href="#c-genena" style="--c:var(--green)"><i></i><span data-i18n="q5">Genena: four platforms live</span></a></li>
       </ul>
@@ -547,6 +549,45 @@ section{padding-top:clamp(80px,11vw,140px)}
               <div><div class="lbl" data-i18n="c3.tot">All queues</div><div class="big" id="slaTotal">77.4%</div></div>
               <div style="text-align:end"><div class="lbl" data-i18n="c3.ex">Records excluded</div><div class="big" id="slaEx" style="color:var(--muted)">0</div></div>
             </div>
+          </div>
+        </article>
+
+        <!-- Portal -->
+        <article class="case" id="c-portal">
+          <div class="rv">
+            <span class="tag" data-i18n="tag.built">Built by me</span>
+            <p class="meta"><span data-i18n="c6.m1">Insurance account</span><span>Cloudflare</span><span data-i18n="c6.m2">Google Apps Script</span></p>
+            <h3 data-i18n="c6.h">A portal where every agent sees their own numbers and where they stand</h3>
+            <dl>
+              <div><dt data-i18n="lbl.ch">Challenge</dt><dd data-i18n="c6.ch">Productivity, adherence and quality sat in three Google Sheets. Sharing the sheets meant sharing every row and the edit links, and agents had no easy way to see how they were doing.</dd></div>
+              <div><dt data-i18n="lbl.ap">Approach</dt><dd data-i18n="c6.ap">Built a web portal on Cloudflare Pages with Google sign-in and three roles. Agents land on "My performance": their records, their rank among colleagues, how many records they need to move up, their QA pass rate and each failed audit point with the auditor's note. Team leaders get the full team dashboards. Admins approve users, set roles, preview the portal as any agent and follow a live access log. The sheets stay private. An Apps Script API checks a signed request and sends each role only the data it is allowed to see.</dd></div>
+              <div><dt data-i18n="lbl.rs">Result</dt><dd data-i18n="c6.rs">One sign-in for productivity, adherence and quality, and each role sees only its part. Agents can check where they stand on any day. The chart here uses made-up data.</dd></div>
+            </dl>
+            <div class="cta"><a class="btn" href="#contact"><span data-i18n="c4.demo">Ask me for a demo</span></a></div>
+          </div>
+          <div class="viz rv">
+            <div class="viz-cap"><span data-i18n="c6.v">Where you stand this month, records completed</span><em data-i18n="syn">Synthetic data</em></div>
+            <div class="sla-rows lb">
+              <div class="sla-row"><span class="qn">R.M.</span><div class="bar"><i style="--w:100.0%;--c:var(--muted)"></i></div><span class="pct">412</span></div>
+              <div class="sla-row"><span class="qn">S.A.</span><div class="bar"><i style="--w:94.2%;--c:var(--muted)"></i></div><span class="pct">388</span></div>
+              <div class="sla-row me"><span class="qn" data-i18n="c6.you">You</span><div class="bar"><i style="--w:90.0%;--c:var(--amber)"></i></div><span class="pct">371</span></div>
+              <div class="sla-row"><span class="qn">K.H.</span><div class="bar"><i style="--w:81.1%;--c:var(--muted)"></i></div><span class="pct">334</span></div>
+              <div class="sla-row"><span class="qn">N.F.</span><div class="bar"><i style="--w:72.1%;--c:var(--muted)"></i></div><span class="pct">297</span></div>
+              <div class="sla-row"><span class="qn">O.T.</span><div class="bar"><i style="--w:65.0%;--c:var(--muted)"></i></div><span class="pct">268</span></div>
+            </div>
+            <div class="sla-total">
+              <div><div class="lbl" data-i18n="c6.rk">Your rank</div><div class="big" style="color:var(--amber)">#3 <small style="font-size:14px;color:var(--muted)" data-i18n="c6.of">of 6</small></div></div>
+              <div style="text-align:end"><div class="lbl" data-i18n="c6.up">To pass #2</div><div class="big"><span data-i18n="c6.upv">18 records</span></div></div>
+            </div>
+            <div class="viz-cap" style="margin-top:18px"><span data-i18n="c6.who">Who sees what</span></div>
+            <div class="seg" id="roleSeg" role="group" aria-label="Role">
+              <button type="button" aria-pressed="true" data-r="0" data-i18n="c6.r0">Agent</button>
+              <button type="button" aria-pressed="false" data-r="1" data-i18n="c6.r1">Team leader</button>
+              <button type="button" aria-pressed="false" data-r="2" data-i18n="c6.r2">Admin</button>
+            </div>
+            <p class="role-txt" data-i18n="c6.t0">Their own numbers, rank and failed QA points, plus the team's adherence and quality. No exports.</p>
+            <p class="role-txt" hidden data-i18n="c6.t1">Every dashboard for the whole team. No admin page.</p>
+            <p class="role-txt" hidden data-i18n="c6.t2">Everything, plus user approval, roles, a live access log and a preview of any agent's view.</p>
           </div>
         </article>
 
@@ -771,6 +812,16 @@ var AR={
 "c3.demo":"افتح النسخة التجريبية","c3.v":"مستوى الخدمة حسب قائمة الانتظار، السجلات ضمن الحد الزمني","syn":"بيانات تجريبية",
 "c3.raw":"كما سُجّل","c3.adj":"بعد الاستثناءات","c3.tot":"كل قوائم الانتظار","c3.ex":"سجلات مستثناة",
 "tag.free":"مشروع عمل حر","c4.m1":"مقدم رعاية صحية","c4.m2":"السعودية","c4.m3":"Google Apps Script",
+"q6":"بوابة الموظفين لحساب تأمين","c6.m1":"حساب تأمين","c6.m2":"Google Apps Script",
+"c6.h":"بوابة يرى فيها كل موظف أرقامه ومكانه بين زملائه",
+"c6.ch":"كانت بيانات الإنتاجية والالتزام بالجدول والجودة موزعة على ثلاثة ملفات Google Sheets. مشاركة الملفات كانت تعني مشاركة كل الصفوف وروابط التعديل، ولم تكن هناك طريقة سهلة يعرف بها الموظف مستواه.",
+"c6.ap":"بنيت بوابة ويب على Cloudflare Pages بتسجيل دخول Google وثلاثة أدوار. يدخل الموظف على صفحة «أدائي»: سجلاته، وترتيبه بين زملائه، وعدد السجلات التي يحتاجها ليتقدم، ونسبة نجاحه في الجودة، وكل نقطة رسب فيها مع ملاحظة المقيّم. قادة الفرق يرون لوحات الفريق كاملة. والمسؤول يوافق على المستخدمين ويحدد الأدوار ويعاين البوابة كما يراها أي موظف ويتابع سجل الدخول مباشرة. تبقى الملفات خاصة، فواجهة Apps Script تتحقق من طلب موقّع وترسل لكل دور البيانات المسموح له بها فقط.",
+"c6.rs":"تسجيل دخول واحد للإنتاجية والالتزام والجودة، وكل دور يرى نصيبه فقط. ويستطيع الموظف معرفة مكانه في أي يوم. الرسم هنا ببيانات غير حقيقية.",
+"c6.v":"مكانك هذا الشهر، السجلات المنجزة","c6.you":"أنت","c6.rk":"ترتيبك","c6.of":"من 6","c6.up":"لتتجاوز رقم 2","c6.upv":"18 سجلًا",
+"c6.who":"من يرى ماذا","c6.r0":"موظف","c6.r1":"قائد فريق","c6.r2":"مسؤول",
+"c6.t0":"أرقامه وترتيبه ونقاط الجودة التي رسب فيها، إضافة إلى التزام الفريق وجودته. دون تصدير.",
+"c6.t1":"كل لوحات الفريق كاملة. دون صفحة الإدارة.",
+"c6.t2":"كل شيء، إضافة إلى الموافقة على المستخدمين والأدوار وسجل دخول مباشر ومعاينة ما يراه أي موظف.",
 "c4.h":"نظام CRM يضمن ألا تُنسى أي متابعة",
 "c4.ch":"لم يكن لدى فريق مقدم الخدمة أي نظام CRM. ومع غياب سجل مشترك لمحادثات العملاء، كان الموظفون يفوّتون المتابعات.",
 "c4.ap":"بنيت «CRM Beta»، تطبيق ويب على Google Apps Script وGoogle Sheets. لكل عميل سجل تواصل واحد، وكل مكالمة يمكن أن تُنشئ متابعة بتاريخ محدد، ويبدأ كل موظف يومه بقائمة المتابعات المستحقة. وتعرض لوحات البيانات المتابعات المفتوحة والمستحقة والمتأخرة لكل موظف.",
@@ -930,6 +981,9 @@ function renderSla(){
 document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;slaMode=b.dataset.mode;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderSla();});
 renderSla();
 once(slaRows,function(){if(reduce)return;setTimeout(function(){document.querySelector('.seg [data-mode=adj]').click();},900);},.6);
+
+/* ---------------- Portal roles ---------------- */
+document.getElementById('roleSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.querySelectorAll('#c-portal .role-txt').forEach(function(p,i){p.hidden=i!=b.dataset.r;});});
 
 /* ---------------- CRM follow-ups ---------------- */
 var fu=document.getElementById('fu'),fuOpen=document.getElementById('fuOpen');
