@@ -243,6 +243,7 @@ section{padding-top:clamp(80px,11vw,140px)}
 .sla-row .pct{font-family:var(--num);font-size:18px;font-weight:700;text-align:end;direction:ltr}
 .sla-total{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .sla-total .lbl{font-size:13px;color:var(--muted)}
+#c-portal .sla-total>div:last-child .big{font-size:clamp(28px,4vw,40px);white-space:nowrap}
 .lb .bar::after{display:none}.lb .me{font-weight:700}.role-txt{font-size:14px;color:var(--muted);margin:0}
 
 /* CRM */
@@ -367,6 +368,8 @@ section{padding-top:clamp(80px,11vw,140px)}
   .cta .btn{flex:1 1 auto;justify-content:center}
   .contact-grid{grid-template-columns:1fr}
   .sla-row{grid-template-columns:96px 1fr 40px}
+  .recs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scrollbar-width:none}
+  .rec{flex:0 0 86%;scroll-snap-align:center;margin-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -467,7 +470,7 @@ section{padding-top:clamp(80px,11vw,140px)}
         <li><a href="#c-nagwa" style="--c:var(--green)"><i></i><span data-i18n="q1">Nagwa: 8 to 120+ agents</span></a></li>
         <li><a href="#c-tabby" style="--c:var(--green)"><i></i><span data-i18n="q2">Tabby: at-risk partner unit</span></a></li>
         <li><a href="#c-sla" style="--c:var(--amber)"><i></i><span data-i18n="q3">SLA exclusions dashboard</span></a></li>
-        <li><a href="#c-portal" style="--c:var(--amber)"><i></i><span data-i18n="q6">Agent portal for an insurance account</span></a></li>
+        <li><a href="#c-portal" style="--c:var(--amber)"><i></i><span data-i18n="q6">Agent portal for a BPO account</span></a></li>
         <li><a href="#c-crm" style="--c:var(--amber)"><i></i><span data-i18n="q4">CRM Beta for a KSA healthcare provider</span></a></li>
         <li><a href="#c-genena" style="--c:var(--green)"><i></i><span data-i18n="q5">Genena: four platforms live</span></a></li>
       </ul>
@@ -556,7 +559,7 @@ section{padding-top:clamp(80px,11vw,140px)}
         <article class="case" id="c-portal">
           <div class="rv">
             <span class="tag" data-i18n="tag.built">Built by me</span>
-            <p class="meta"><span data-i18n="c6.m1">Insurance account</span><span>Cloudflare</span><span data-i18n="c6.m2">Google Apps Script</span></p>
+            <p class="meta"><span data-i18n="c6.m1">BPO account</span><span>Cloudflare</span><span data-i18n="c6.m2">Google Apps Script</span></p>
             <h3 data-i18n="c6.h">A portal where every agent sees their own numbers and where they stand</h3>
             <dl>
               <div><dt data-i18n="lbl.ch">Challenge</dt><dd data-i18n="c6.ch">Productivity, adherence and quality sat in three Google Sheets. Sharing the sheets meant sharing every row and the edit links, and agents had no easy way to see how they were doing.</dd></div>
@@ -718,7 +721,7 @@ section{padding-top:clamp(80px,11vw,140px)}
       <h2 data-i18n="recs.h">What people I worked with say</h2>
       <p data-i18n="recs.p">Excerpts from recommendations on my LinkedIn profile, from managers, peers and people I led.</p>
     </div>
-    <div class="recs">
+    <div class="recs" tabindex="0" aria-label="Recommendations, swipe for more">
       <figure class="rec rv"><blockquote>I can confidently say he is one of the most dependable and committed professionals I’ve worked with. His sharp attention to detail, strong work ethic, and collaborative spirit make him a valuable asset to any team.</blockquote><figcaption><b>Osama Ibrahim</b><span>Team Lead, Partner Support, Fintech</span><br><span class="rel">Worked together at Talabat and Tabby</span></figcaption></figure>
       <figure class="rec rv"><blockquote>He didn’t just manage the team, he mentored me personally, taking the time to develop my skills, build my confidence, and help me understand the true meaning of quality customer service.</blockquote><figcaption><b>Abdallah Ashraf</b><span>Quality Specialist, Tabby</span><br><span class="rel">Reported to me directly</span></figcaption></figure>
       <figure class="rec rv"><blockquote>There is no better colleague than Mohamed. His expertise as an Operations Specialist is considerable, and it helped our team come up with more efficient solutions on different projects.</blockquote><figcaption><b>Gomaa Fathy</b><span>Workforce Management Manager</span><br><span class="rel">Managed me directly</span></figcaption></figure>
@@ -753,7 +756,7 @@ section{padding-top:clamp(80px,11vw,140px)}
       <a class="cbox main rv" href="tel:+201000074289"><small data-i18n="ct.call">Call me</small><strong>+20 100 007 4289</strong></a>
       <a class="cbox rv" href="https://www.linkedin.com/in/mohammedsamehhabib/" target="_blank" rel="noopener"><small data-i18n="ct.li">Message me on LinkedIn</small><strong>in/mohammedsamehhabib</strong></a>
       <a class="cbox rv" href="https://wa.me/201000074289" target="_blank" rel="noopener"><small data-i18n="ct.wa">WhatsApp</small><strong>+20 100 007 4289</strong></a>
-      <a class="cbox rv" href="mailto:mohammedsameh.habib@gmail.com"><small data-i18n="ct.mail">Email</small><strong style="font-size:15px;word-break:break-all">mohammedsameh.habib@gmail.com</strong></a>
+      <a class="cbox rv" href="mailto:mohammedsameh.habib@gmail.com"><small data-i18n="ct.mail">Email</small><strong style="font-size:15px;overflow-wrap:anywhere">mohammedsameh.habib@<wbr>gmail.com</strong></a>
     </div>
     <div class="fine"><span data-i18n="ct.fine">© 2026 Mohammed Sameh Habib, Cairo, Egypt</span><a href="#top" data-i18n="ct.top">Back to top</a></div>
   </div>
@@ -812,7 +815,7 @@ var AR={
 "c3.demo":"افتح النسخة التجريبية","c3.v":"مستوى الخدمة حسب قائمة الانتظار، السجلات ضمن الحد الزمني","syn":"بيانات تجريبية",
 "c3.raw":"كما سُجّل","c3.adj":"بعد الاستثناءات","c3.tot":"كل قوائم الانتظار","c3.ex":"سجلات مستثناة",
 "tag.free":"مشروع عمل حر","c4.m1":"مقدم رعاية صحية","c4.m2":"السعودية","c4.m3":"Google Apps Script",
-"q6":"بوابة الموظفين لحساب تأمين","c6.m1":"حساب تأمين","c6.m2":"Google Apps Script",
+"q6":"بوابة الموظفين لحساب تعهيد","c6.m1":"حساب تعهيد","c6.m2":"Google Apps Script",
 "c6.h":"بوابة يرى فيها كل موظف أرقامه ومكانه بين زملائه",
 "c6.ch":"كانت بيانات الإنتاجية والالتزام بالجدول والجودة موزعة على ثلاثة ملفات Google Sheets. مشاركة الملفات كانت تعني مشاركة كل الصفوف وروابط التعديل، ولم تكن هناك طريقة سهلة يعرف بها الموظف مستواه.",
 "c6.ap":"بنيت بوابة ويب على Cloudflare Pages بتسجيل دخول Google وثلاثة أدوار. يدخل الموظف على صفحة «أدائي»: سجلاته، وترتيبه بين زملائه، وعدد السجلات التي يحتاجها ليتقدم، ونسبة نجاحه في الجودة، وكل نقطة رسب فيها مع ملاحظة المقيّم. قادة الفرق يرون لوحات الفريق كاملة. والمسؤول يوافق على المستخدمين ويحدد الأدوار ويعاين البوابة كما يراها أي موظف ويتابع سجل الدخول مباشرة. تبقى الملفات خاصة، فواجهة Apps Script تتحقق من طلب موقّع وترسل لكل دور البيانات المسموح له بها فقط.",
@@ -937,7 +940,6 @@ requestAnimationFrame(function(){
   board.querySelectorAll('[data-count]').forEach(function(el,i){setTimeout(function(){countUp(el,1400);},reduce?0:350+i*90);});
 });
 if(fine&&!reduce){
-  var glow=board.querySelector('.glow');
   board.addEventListener('pointermove',function(e){var r=board.getBoundingClientRect();board.style.setProperty('--mx',(e.clientX-r.left)+'px');board.style.setProperty('--my',(e.clientY-r.top)+'px');});
 }
 
@@ -961,12 +963,12 @@ document.getElementById('markets').addEventListener('click',function(e){var b=e.
 /* ---------------- SLA toggle (synthetic) ---------------- */
 // same synthetic dataset as the live demo: [within limit, measured] before (raw) and after (adj) exclusions
 var Q=[
-  {n:'Policy review',a:'مراجعة وثائق',raw:[7406,9942],adj:[7209,8622]},
-  {n:'Policy esc.',a:'تصعيد وثائق',raw:[166,361],adj:[136,158]},
-  {n:'Reg. review',a:'مراجعة تسجيل',raw:[1402,1548],adj:[1394,1504]},
-  {n:'Reg. esc.',a:'تصعيد تسجيل',raw:[90,119],adj:[87,102]},
+  {n:'Review A',a:'مراجعة أ',raw:[7406,9942],adj:[7209,8622]},
+  {n:'Escalation A',a:'تصعيد أ',raw:[166,361],adj:[136,158]},
+  {n:'Review B',a:'مراجعة ب',raw:[1402,1548],adj:[1394,1504]},
+  {n:'Escalation B',a:'تصعيد ب',raw:[90,119],adj:[87,102]},
   {n:'Refunds',a:'الاسترداد',raw:[1829,2094],adj:[1814,1987]},
-  {n:'Health review',a:'مراجعة صحية',raw:[138,183],adj:[127,130]}
+  {n:'Review C',a:'مراجعة ج',raw:[138,183],adj:[127,130]}
 ];
 var slaMode='raw',slaRows=document.getElementById('slaRows');
 slaRows.innerHTML=Q.map(function(){return '<div class="sla-row"><span class="qn"></span><div class="bar"><i></i></div><span class="pct"></span></div>';}).join('');
@@ -978,9 +980,9 @@ function renderSla(){
   var avg=w/m*100,T=document.getElementById('slaTotal');T.textContent=avg.toFixed(1)+'%';T.style.color=col(avg);
   document.getElementById('slaEx').textContent=new Intl.NumberFormat('en-US').format(mRaw-m);
 }
-document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;slaMode=b.dataset.mode;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderSla();});
+document.querySelector('#c-sla .seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;slaMode=b.dataset.mode;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});renderSla();});
 renderSla();
-once(slaRows,function(){if(reduce)return;setTimeout(function(){document.querySelector('.seg [data-mode=adj]').click();},900);},.6);
+once(slaRows,function(){if(reduce)return;setTimeout(function(){document.querySelector('#c-sla [data-mode=adj]').click();},900);},.6);
 
 /* ---------------- Portal roles ---------------- */
 document.getElementById('roleSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.querySelectorAll('#c-portal .role-txt').forEach(function(p,i){p.hidden=i!=b.dataset.r;});});
